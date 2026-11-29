@@ -75,6 +75,11 @@
         probe-rs-tools
         esp-generate
         espflash
+        cloudflared
+        filmcraft
+        iputils
+        net-tools
+        nmap
       ];
 
       fonts.fontconfig.enable = true;
@@ -84,6 +89,7 @@
         initExtra = ''
           eval "$(starship init bash)"
           eval "$(devenv hook bash)"
+          alias ssh="ghostty +ssh --"
         '';
       };
 
