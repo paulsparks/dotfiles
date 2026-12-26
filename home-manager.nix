@@ -7,6 +7,8 @@
 {
   imports = [ inputs.home-manager.nixosModules.default ];
 
+  home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
+
   home-manager.users.psparks =
     { pkgs, config, ... }:
     let
@@ -40,13 +42,14 @@
       '';
     in
     {
+      imports = [ ./nixvim.nix ];
+
       nixpkgs.config.allowUnfree = true;
 
       home.packages = with pkgs; [
         gnomeExtensions.dash-to-dock
         gnome-tweaks
         trash-cli
-        vim
         ghostty
         starship
         vscode
@@ -80,6 +83,8 @@
         iputils
         net-tools
         nmap
+        steam
+        lightcraft
       ];
 
       fonts.fontconfig.enable = true;
